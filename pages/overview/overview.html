@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="overview.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../../assets/js/core/libraries.js"></script>
+</head>
+<body>
+  <main class="page-root">
+    <section class="page-shell overview-page">
+      <div class="page-heading">
+        <div>
+          <h1>Tổng quan</h1>
+          <p id="overview-subtitle">Tổng số 0 sản phẩm</p>
+        </div>
+        <div class="toolbar">
+          <button class="control control--button" type="button">
+            <i class='bx bx-download'></i>
+            <span>Xuất báo cáo</span>
+          </button>
+          <div class="control">
+            <i class='bx bx-calendar'></i>
+            <span>01/05/2024 - 31/05/2024</span>
+            <i class='bx bx-chevron-down'></i>
+          </div>
+        </div>
+      </div>
+
+      <section class="summary-grid">
+        <article class="surface-card summary-card">
+          <div class="summary-card__icon overview-page__icon overview-page__icon--blue">
+            <i class='bx bx-package'></i>
+          </div>
+          <div>
+            <div class="summary-card__label">Tổng số sản phẩm</div>
+            <div id="overview-total-products" class="summary-card__value">0</div>
+          </div>
+        </article>
+        <article class="surface-card summary-card">
+          <div class="summary-card__icon overview-page__icon overview-page__icon--green">
+            <i class='bx bx-check-shield'></i>
+          </div>
+          <div>
+            <div class="summary-card__label">Đang kinh doanh</div>
+            <div id="overview-active-products" class="summary-card__value">0 <span id="overview-active-rate" class="summary-card__trend overview-page__trend--up">0%</span></div>
+          </div>
+        </article>
+        <article class="surface-card summary-card">
+          <div class="summary-card__icon overview-page__icon overview-page__icon--orange">
+            <i class='bx bx-pause-circle'></i>
+          </div>
+          <div>
+            <div class="summary-card__label">Ngừng kinh doanh</div>
+            <div id="overview-inactive-products" class="summary-card__value">0 <span id="overview-inactive-rate" class="summary-card__trend overview-page__trend--warn">0%</span></div>
+          </div>
+        </article>
+        <article class="surface-card summary-card">
+          <div class="summary-card__icon overview-page__icon overview-page__icon--violet">
+            <i class='bx bxs-layer'></i>
+          </div>
+          <div>
+            <div class="summary-card__label">Tổng giá trị danh mục</div>
+            <div id="overview-total-value" class="summary-card__value">0 đ</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="surface-card table-card">
+        <div class="table-card__header">
+          <div class="table-card__title">Danh sách sản phẩm</div>
+          <div class="table-toolbar">
+            <label class="search-box">
+              <input id="overview-search" type="search" placeholder="Tìm kiếm sản phẩm...">
+              <i class='bx bx-search'></i>
+            </label>
+            <label class="select-box">
+              <span>Trạng thái:</span>
+              <select id="overview-status">
+                <option value="all">Tất cả</option>
+                <option value="active">Đang kinh doanh</option>
+                <option value="inactive">Ngừng kinh doanh</option>
+              </select>
+            </label>
+            <label class="select-box">
+              <span>Sắp xếp:</span>
+              <select id="overview-sort">
+                <option value="default">Mặc định</option>
+                <option value="name">Tên A-Z</option>
+                <option value="price">Giá tăng dần</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên sản phẩm</th>
+              <th>Danh mục</th>
+              <th>Giá bán</th>
+              <th>Trạng thái</th>
+              <th>Ghi chú</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="overview-table-body"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <script src="overview.js"></script>
+</body>
+</html>

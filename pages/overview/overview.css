@@ -1,0 +1,38 @@
+.overview-page__icon--blue {
+  background: rgba(47, 107, 255, 0.12);
+  color: var(--primary);
+}
+
+.overview-page__icon--green {
+  background: rgba(34, 180, 90, 0.12);
+  color: var(--success);
+}
+
+.overview-page__icon--orange {
+  background: rgba(255, 139, 43, 0.14);
+  color: var(--warning);
+}
+
+.overview-page__icon--violet {
+  background: rgba(122, 67, 255, 0.14);
+  color: var(--violet);
+}
+
+.overview-page__trend--up {
+  color: var(--success);
+}
+
+.overview-page__trend--warn {
+  color: var(--warning);
+}
+
+.table-action {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}

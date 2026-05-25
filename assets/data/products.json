@@ -1,0 +1,68 @@
+{
+  "updatedAt": "2026-05-22T10:00:00+07:00",
+  "products": [
+    {
+      "id": 1,
+      "name": "Bu lông inox M10",
+      "sku": "BL-IN-M10",
+      "category": "Vật tư cơ khí",
+      "price": 12000,
+      "status": "active",
+      "note": "Bulong tiêu chuẩn inox"
+    },
+    {
+      "id": 2,
+      "name": "Đai ốc inox M10",
+      "sku": "OC-IN-M10",
+      "category": "Vật tư cơ khí",
+      "price": 3500,
+      "status": "active",
+      "note": "Tương thích bu lông M10"
+    },
+    {
+      "id": 3,
+      "name": "Long đen phẳng M10",
+      "sku": "LD-P-M10",
+      "category": "Vật tư cơ khí",
+      "price": 1200,
+      "status": "active",
+      "note": "Long đen mạ kẽm"
+    },
+    {
+      "id": 4,
+      "name": "Vít đầu chìm M6x20",
+      "sku": "VT-DC-M6x20",
+      "category": "Vật tư cơ khí",
+      "price": 800,
+      "status": "active",
+      "note": "Dùng cho lắp ghép cơ khí"
+    },
+    {
+      "id": 5,
+      "name": "Tắc kê nhựa 8mm",
+      "sku": "TK-N8",
+      "category": "Vật tư xây dựng",
+      "price": 200,
+      "status": "active",
+      "note": "Bao 100 cái"
+    },
+    {
+      "id": 6,
+      "name": "Sơn chống rỉ 1L",
+      "sku": "SR-1L",
+      "category": "Hóa chất",
+      "price": 65000,
+      "status": "active",
+      "note": "Màu ghi xám"
+    },
+    {
+      "id": 7,
+      "name": "Thùng carton 30x20x10",
+      "sku": "TC-30x20x10",
+      "category": "Bao bì",
+      "price": 5000,
+      "status": "inactive",
+      "note": "Loại 3 lớp"
+    }
+  ]
+}

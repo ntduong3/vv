@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="products.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../../assets/js/core/libraries.js"></script>
+</head>
+<body>
+  <main class="page-root">
+    <section class="page-shell products-page">
+      <div class="page-heading">
+        <div>
+          <h1>Sản phẩm</h1>
+          <p>Quản lý danh sách sản phẩm trong hệ thống</p>
+        </div>
+        <div class="toolbar products-page__actions">
+          <button id="link-json-button" class="control control--button" type="button">
+            <i class='bx bx-link'></i>
+            <span>Liên kết JSON</span>
+          </button>
+          <button id="export-json-button" class="control control--button" type="button">
+            <i class='bx bx-download'></i>
+            <span>Xuất JSON</span>
+          </button>
+          <button id="open-create-modal" class="products-primary-button" type="button">
+            <i class='bx bx-plus'></i>
+            <span>Thêm sản phẩm</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="surface-card products-panel">
+        <div class="products-toolbar">
+          <label class="search-box products-search-box">
+            <input id="product-search" type="search" placeholder="Tìm kiếm sản phẩm...">
+            <i class='bx bx-search'></i>
+          </label>
+
+          <label class="select-box products-select-box">
+            <span>Danh mục:</span>
+            <select id="product-category-filter">
+              <option value="all">Tất cả</option>
+            </select>
+          </label>
+
+          <label class="select-box products-select-box">
+            <span>Trạng thái:</span>
+            <select id="product-status-filter">
+              <option value="all">Tất cả</option>
+              <option value="active">Đang kinh doanh</option>
+              <option value="inactive">Ngừng kinh doanh</option>
+            </select>
+          </label>
+
+          <button id="product-reset-filter" class="control control--button products-reset-button" type="button">
+            <i class='bx bx-refresh'></i>
+            <span>Làm mới</span>
+          </button>
+        </div>
+
+        <div class="products-statusbar">
+          <div class="products-file-state">
+            <span class="products-file-state__dot"></span>
+            <strong id="file-state-label">Đang dùng dữ liệu cục bộ</strong>
+          </div>
+          <span id="product-message" class="products-message">Dữ liệu được lưu vào bộ nhớ trình duyệt. Liên kết file để ghi ra JSON.</span>
+        </div>
+
+        <div class="products-syncbar">
+          <div class="products-syncbar__summary">
+            <strong id="github-sync-label">GitHub sync chưa cấu hình</strong>
+            <span id="github-sync-message">Kết nối repo để ghi `assets/data/products.json` lên GitHub Pages.</span>
+          </div>
+          <div class="products-syncbar__actions">
+            <button id="open-github-sync-modal" class="control control--button" type="button">
+              <i class='bx bxl-github'></i>
+              <span>Cấu hình GitHub</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="products-table-wrap">
+          <table class="data-table products-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá bán</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="products-table-footer">
+          <div id="products-table-summary" class="products-table-summary"></div>
+          <div class="products-pagination">
+            <label class="select-box products-page-size">
+              <select id="products-page-size">
+                <option value="10">10 / trang</option>
+                <option value="20">20 / trang</option>
+                <option value="50">50 / trang</option>
+              </select>
+            </label>
+            <button id="products-prev-page" class="products-page-button" type="button" aria-label="Trang trước">
+              <i class='bx bx-chevron-left'></i>
+            </button>
+            <span id="products-current-page" class="products-page-indicator">1</span>
+            <button id="products-next-page" class="products-page-button" type="button" aria-label="Trang sau">
+              <i class='bx bx-chevron-right'></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="product-modal" class="products-modal" aria-hidden="true">
+    <div class="products-modal__backdrop"></div>
+    <div class="products-modal__dialog surface-card" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div class="products-modal__header">
+        <div>
+          <h2 id="product-modal-title">Thêm sản phẩm</h2>
+          <p>Nhập thông tin để lưu vào danh mục sản phẩm.</p>
+        </div>
+        <button id="close-product-modal" class="products-icon-button" type="button" aria-label="Đóng">
+          <i class='bx bx-x'></i>
+        </button>
+      </div>
+
+      <form id="product-form" class="products-form">
+        <input id="product-id" type="hidden">
+
+        <div class="products-form__grid">
+          <label class="products-field">
+            <span>Tên sản phẩm</span>
+            <input id="product-name" type="text" maxlength="120" required>
+          </label>
+
+          <label class="products-field">
+            <span>SKU</span>
+            <input id="product-sku" type="text" maxlength="60" required>
+          </label>
+
+          <label class="products-field">
+            <span>Danh mục</span>
+            <input id="product-category" type="text" maxlength="80" required>
+          </label>
+
+          <label class="products-field">
+            <span>Giá bán</span>
+            <input id="product-price" type="number" min="0" step="100" required>
+          </label>
+
+          <label class="products-field">
+            <span>Trạng thái</span>
+            <select id="product-status" required>
+              <option value="active">Đang kinh doanh</option>
+              <option value="inactive">Ngừng kinh doanh</option>
+            </select>
+          </label>
+
+          <label class="products-field">
+            <span>Ghi chú</span>
+            <input id="product-note" type="text" maxlength="160">
+          </label>
+        </div>
+
+        <div class="products-form__actions">
+          <button id="cancel-product-modal" class="control control--button" type="button">Hủy</button>
+          <button class="products-primary-button" type="submit">
+            <i class='bx bx-save'></i>
+            <span>Lưu sản phẩm</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="github-sync-modal" class="products-modal" aria-hidden="true">
+    <div class="products-modal__backdrop"></div>
+    <div class="products-modal__dialog surface-card" role="dialog" aria-modal="true" aria-labelledby="github-sync-title">
+      <div class="products-modal__header">
+        <div>
+          <h2 id="github-sync-title">Cấu hình GitHub Sync</h2>
+          <p>Frontend sẽ cập nhật trực tiếp file JSON trong repo bằng GitHub API. Token không được commit vào source code.</p>
+        </div>
+        <button id="close-github-sync-modal" class="products-icon-button" type="button" aria-label="Đóng">
+          <i class='bx bx-x'></i>
+        </button>
+      </div>
+
+      <form id="github-sync-form" class="products-form">
+        <div class="products-form__grid">
+          <label class="products-field">
+            <span>Owner</span>
+            <input id="github-owner" type="text" maxlength="80" placeholder="vangmalinhchi" required>
+          </label>
+
+          <label class="products-field">
+            <span>Repository</span>
+            <input id="github-repo" type="text" maxlength="120" placeholder="vn" required>
+          </label>
+
+          <label class="products-field">
+            <span>Branch</span>
+            <input id="github-branch" type="text" maxlength="80" value="main" required>
+          </label>
+
+          <label class="products-field">
+            <span>JSON path</span>
+            <input id="github-path" type="text" maxlength="200" value="assets/data/products.json" required>
+          </label>
+
+          <label class="products-field products-field--full">
+            <span>Personal access token</span>
+            <input id="github-token" type="password" maxlength="300" placeholder="GitHub token có quyền contents:write" required>
+          </label>
+        </div>
+
+        <div class="products-form__hint">
+          Dùng token riêng cho repo này. Không lưu token vào file trong repo và không nhúng cứng vào mã nguồn.
+        </div>
+
+        <div class="products-form__actions">
+          <button id="disconnect-github-sync" class="control control--button" type="button">Ngắt kết nối</button>
+          <button id="cancel-github-sync-modal" class="control control--button" type="button">Hủy</button>
+          <button class="products-primary-button" type="submit">
+            <i class='bx bx-save'></i>
+            <span>Lưu cấu hình</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+</body>
+</html>

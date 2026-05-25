@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vàng mã Linh Chi</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/core/libraries.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-root">
+      <div class="sidebar">
+        <div class="brand">
+          <div class="brand__icon"><i class='bx bxs-package'></i></div>
+          <div class="brand__name">Linh Chi</div>
+        </div>
+        <nav id="sidebar-menu-root" class="menu-list"></nav>
+        <div class="sidebar__footer">
+          <div class="profile-mini">
+            <div class="profile-mini__avatar">DN</div>
+            <div class="profile-mini__meta">
+              <strong>Doanh nghiệp nhỏ</strong>
+              <span>admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar-root">
+        <div class="topbar">
+          <button class="topbar__menu" id="sidebar-toggle" type="button" aria-label="Mở menu">
+            <i class='bx bx-menu'></i>
+          </button>
+          <div class="topbar__actions">
+            <button class="icon-button" type="button" aria-label="Thông báo">
+              <i class='bx bx-bell'></i>
+              <span class="icon-button__badge">3</span>
+            </button>
+            <button class="icon-button" type="button" aria-label="Tài khoản">
+              <i class='bx bx-user'></i>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="page-root">
+        <iframe
+          id="page-frame"
+          class="page-frame surface-card"
+          title="Nội dung trang"
+          src="pages/overview/overview.html">
+        </iframe>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/core/app.js" defer></script>
+</body>
+</html>
